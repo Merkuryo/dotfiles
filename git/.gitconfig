@@ -1,0 +1,62 @@
+[user]
+  name  = Your Name
+  email = you@example.com
+
+[core]
+  editor          = nvim
+  excludesfile    = ~/.gitignore_global
+  autocrlf        = input
+  whitespace      = fix,trailing-space,space-before-tab
+  pager           = less -FRX
+
+[init]
+  defaultBranch = main
+
+[pull]
+  rebase = true
+
+[push]
+  default         = current
+  autoSetupRemote = true
+
+[fetch]
+  prune = true
+
+[merge]
+  conflictstyle = diff3
+
+[diff]
+  colorMoved = default
+
+[rebase]
+  autoStash = true
+
+[alias]
+  # Status
+  s     = status -sb
+  # Log views
+  lg    = log --oneline --graph --decorate
+  lga   = log --oneline --graph --decorate --all
+  ll    = log --pretty=format:"%C(yellow)%h%Creset %s %C(blue)(%an, %ar)%Creset" -20
+  # Branches
+  br    = branch -vv
+  bra   = branch -vva
+  # Diffs
+  d     = diff
+  ds    = diff --staged
+  # Working tree
+  undo  = reset HEAD~1 --mixed
+  amend = commit --amend --no-edit
+  wip   = !git add -A && git commit -m "wip: $(date +%Y-%m-%d\ %H:%M)"
+  unwip = reset HEAD~1 --mixed
+  # Cleanup
+  clean-merged = !git branch --merged | grep -v '\\*\\|main\\|master\\|develop' | xargs -r git branch -d
+
+[color]
+  ui = auto
+
+[credential]
+  helper = store
+
+[url "git@github.com:"]
+  insteadOf = gh:
